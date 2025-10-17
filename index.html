@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inspector de Enlaces | Riesgo 1–10</title>
+  <meta name="description" content="Herramienta offline para analizar enlaces sospechosos con heurísticas y puntaje de riesgo 1–10.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="titles">
+          <h1>Inspector de Enlaces</h1>
+          <p class="hint">Pega uno o varios enlaces (uno por línea). Te doy el tipo y un riesgo 1–10. Todo corre offline.</p>
+        </div>
+      </div>
+      <button class="btn-ghost" id="btn-theme" title="Cambiar tema">🌓</button>
+    </header>
+
+    <main class="card">
+      <section class="controls grid-2">
+        <div>
+          <label for="urls" class="label">Enlaces a analizar</label>
+          <textarea id="urls" placeholder="https://ejemplo.com
+http://xn--paypol-9za.com/login?session=...
+http://198.51.100.7:8080/update.apk
+bit.ly/3AbCdEF
+javascript:alert(1)"></textarea>
+          <div class="row">
+            <button class="btn-primary" id="btn-analyze">Analizar</button>
+            <button class="btn-ghost" id="btn-clear">Limpiar</button>
+            <button class="btn-ghost" id="btn-examples">Cargar ejemplos</button>
+            <button class="btn-ghost" id="btn-export">Exportar CSV</button>
+          </div>
+          <p class="hint">Privacidad: todo corre en tu navegador. No se envían URLs a ningún servidor.</p>
+        </div>
+        <aside class="legend">
+          <h3>¿Cómo evalúo el riesgo?</h3>
+          <ul>
+            <li><strong>HTTP</strong> sin cifrado, <strong>puertos raros</strong>, <strong>IP como host</strong>.</li>
+            <li><strong>Punycode</strong> (<code>xn--</code>), <strong>subdominios excesivos</strong>, <strong>@</strong> en la URL.</li>
+            <li><strong>TLD sospechoso</strong> (p. ej. <code>.zip</code>, <code>.tk</code>, <code>.xyz</code>...).</li>
+            <li><strong>Palabras señuelo</strong> (login, verify, bonus, crypto...).</li>
+            <li><strong>Archivos ejecutables</strong> (<code>.apk</code>, <code>.exe</code>...).</li>
+            <li><strong>Acortadores</strong> (bit.ly, t.co...).</li>
+          </ul>
+          <p class="hint">Tip: si huele raro, no hagas clic. Úsalo como primera pasada.</p>
+        </aside>
+      </section>
+    </main>
+
+    <section class="card results" id="results" hidden>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Enlace</th>
+              <th>Tipo</th>
+              <th>Riesgo</th>
+              <th>Motivos</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Hecho para GitHub Pages. Licencia MIT.</span>
+      <a href="README.md" target="_blank" rel="noopener">README</a>
+    </footer>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
